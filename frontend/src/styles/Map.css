@@ -1,0 +1,104 @@
+/* ── MAP PAGE ── */
+.map-page { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+.map-header { display: flex; flex-direction: column; gap: 12px; }
+.map-title { font-size: clamp(22px, 3vw, 30px); font-weight: 300; letter-spacing: 0.05em; }
+[dir="rtl"] .map-title { font-family: var(--font-arabic-display); }
+
+.map-privacy-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border-color: var(--border-gold);
+  font-size: 13px;
+  color: var(--gold);
+}
+.map-privacy-notice span:first-child { font-size: 20px; flex-shrink: 0; }
+.map-notice-text { color: var(--silver); font-weight: 500; }
+[dir="rtl"] .map-notice-text { font-family: var(--font-arabic-body); }
+
+.map-wrap {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-crimson);
+  box-shadow: var(--shadow-deep);
+  height: 500px;
+}
+.nexum-map { height: 100%; width: 100%; }
+
+.map-loading {
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--abyss);
+  color: var(--silver-mid);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-crimson);
+}
+
+/* ── MAP MARKERS ── */
+.map-marker {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  border: 2px solid;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: transform 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+.map-marker:hover { transform: scale(1.2); }
+.map-marker-queen { background: rgba(201,162,39,0.85); border-color: var(--gold-light); color: var(--void); }
+.map-marker-king { background: rgba(180,20,42,0.85); border-color: var(--crimson-bright); color: white; }
+.map-marker-maid { background: rgba(90,0,128,0.85); border-color: var(--purple-bright); color: white; }
+.map-marker-servant { background: rgba(80,80,100,0.85); border-color: var(--silver-mid); color: white; }
+.map-marker-free { background: rgba(30,30,50,0.85); border-color: var(--silver-dim); color: var(--silver); }
+
+/* ── POPUP ── */
+.nexum-popup .leaflet-popup-content-wrapper {
+  background: var(--card);
+  border: 1px solid var(--border-crimson);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-deep);
+  color: var(--silver);
+}
+.nexum-popup .leaflet-popup-tip { background: var(--card); }
+.map-popup-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px;
+  min-width: 120px;
+}
+
+/* ── LEGEND ── */
+.map-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 20px;
+  border-color: var(--glass-border);
+  flex-wrap: wrap;
+}
+.legend-item { display: flex; align-items: center; gap: 8px; }
+.legend-dot {
+  width: 22px; height: 22px;
+  font-size: 11px;
+}
+
+/* Override Leaflet zoom control */
+.leaflet-control-zoom a {
+  background: var(--card) !important;
+  border-color: var(--border-crimson) !important;
+  color: var(--silver) !important;
+}
+.leaflet-control-zoom a:hover {
+  background: var(--card-hover) !important;
+  color: var(--sakura) !important;
+}

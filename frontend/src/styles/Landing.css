@@ -1,0 +1,275 @@
+/* ── LANDING PAGE ── */
+.landing {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--void);
+}
+
+.landing-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAV ── */
+.landing-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  transition: all 0.4s var(--ease-smooth);
+}
+.landing-nav.scrolled {
+  background: rgba(5, 5, 8, 0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-crimson);
+  padding: 12px 40px;
+}
+.landing-nav-logo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nexum-wordmark {
+  font-family: var(--font-latin-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  background: var(--grad-queen);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nexum-tagline-small {
+  font-size: 10px;
+  color: var(--silver-mid);
+  letter-spacing: 0.15em;
+  font-family: var(--font-arabic-body);
+}
+[dir="ltr"] .nexum-tagline-small {
+  font-family: var(--font-latin-body);
+}
+.landing-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lang-toggle {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  min-width: 48px;
+}
+
+/* ── HERO ── */
+.landing-hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  min-height: 100vh;
+  justify-content: center;
+}
+
+.hero-sigil {
+  position: relative;
+  margin-bottom: 40px;
+}
+.sigil-svg {
+  width: 180px;
+  height: 180px;
+  animation: float 6s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(201, 162, 39, 0.4));
+}
+.sigil-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(201,162,39,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+[dir="rtl"] .hero-title {
+  font-family: var(--font-arabic-display);
+}
+
+.hero-sub {
+  font-size: clamp(14px, 2vw, 17px);
+  color: var(--silver-mid);
+  max-width: 560px;
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.hero-philosophy {
+  width: 100%;
+  max-width: 480px;
+  margin-bottom: 48px;
+  padding: 0 20px;
+}
+.philosophy-text {
+  font-size: clamp(13px, 1.5vw, 15px);
+  color: var(--gold);
+  font-style: italic;
+  letter-spacing: 0.06em;
+  padding: 16px 0;
+}
+[dir="rtl"] .philosophy-text {
+  font-family: var(--font-arabic-display);
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.hero-cta-main {
+  font-size: 18px;
+  padding: 16px 40px;
+  gap: 12px;
+}
+.cta-arrow {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-spring);
+}
+.hero-cta-main:hover .cta-arrow {
+  transform: translateX(6px);
+}
+[dir="rtl"] .hero-cta-main:hover .cta-arrow {
+  transform: translateX(-6px);
+}
+
+/* ── ROLES SECTION ── */
+.roles-section {
+  position: relative;
+  z-index: 1;
+  padding: 80px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.roles-title {
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 300;
+  color: var(--silver);
+  margin-bottom: 48px;
+  letter-spacing: 0.05em;
+}
+[dir="rtl"] .roles-title {
+  font-family: var(--font-arabic-display);
+}
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+.role-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.role-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-sakura);
+  background: var(--glass-hover);
+}
+.role-card.selected {
+  border-color: var(--sakura);
+  box-shadow: 0 0 30px rgba(255, 107, 157, 0.25);
+  transform: translateY(-4px);
+}
+.role-card-queen:hover, .role-card-queen.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 30px rgba(201,162,39,0.3);
+}
+.role-card-icon {
+  font-size: 36px;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(255,107,157,0.4));
+}
+.role-card-queen .role-card-icon { filter: drop-shadow(0 0 12px rgba(201,162,39,0.6)); }
+.role-card-king .role-card-icon { filter: drop-shadow(0 0 12px rgba(180,20,42,0.6)); }
+
+.role-card-desc {
+  font-size: 12px;
+  color: var(--silver-mid);
+  line-height: 1.6;
+}
+[dir="rtl"] .role-card-desc {
+  font-family: var(--font-arabic-body);
+}
+.role-choose-btn {
+  margin-top: 8px;
+  font-size: 12px;
+  padding: 8px 16px;
+}
+
+/* ── ENCRYPTION SECTION ── */
+.enc-section {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto 80px;
+  padding: 40px;
+  text-align: center;
+  border-color: var(--border-gold);
+}
+.enc-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+.enc-section h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+[dir="rtl"] .enc-section h3 {
+  font-family: var(--font-arabic-display);
+}
+.enc-section p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ── FOOTER ── */
+.landing-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px;
+  border-top: 1px solid var(--glass-border);
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .landing-nav { padding: 16px 20px; }
+  .landing-nav.scrolled { padding: 10px 20px; }
+  .landing-nav-actions { gap: 8px; }
+  .roles-grid { grid-template-columns: repeat(2, 1fr); }
+}

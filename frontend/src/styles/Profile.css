@@ -1,0 +1,207 @@
+/* ── PROFILE PAGE ── */
+.profile-page { max-width: 960px; margin: 0 auto; }
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── LEFT ── */
+.profile-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.profile-avatar-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+}
+.avatar-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: var(--grad-queen) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+.profile-role-badge {
+  font-size: 13px;
+  padding: 5px 14px;
+}
+
+.profile-username {
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  background: var(--grad-queen);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+[dir="rtl"] .profile-username { font-family: var(--font-arabic-display); }
+
+.profile-rep-section {
+  width: 100%;
+  padding: 16px;
+  border-color: var(--border-gold);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.profile-rep-header { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+.profile-rep-tier {
+  font-size: 11px;
+  padding: 2px 8px;
+  background: rgba(201,162,39,0.15);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius-full);
+  color: var(--gold);
+}
+
+.profile-joined { font-size: 12px; }
+
+/* ── RIGHT ── */
+.profile-right { display: flex; flex-direction: column; gap: 16px; }
+
+.profile-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.save-confirm {
+  font-size: 13px;
+  color: #44ff88;
+  animation: pageIn 0.3s ease;
+}
+
+/* ── SECTIONS ── */
+.profile-section {
+  padding: 20px;
+  border-color: var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.profile-section:hover { border-color: var(--border-sakura); }
+
+.profile-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--silver-mid);
+}
+[dir="rtl"] .profile-section-title { font-family: var(--font-arabic-body); }
+
+.profile-bio-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--silver);
+}
+[dir="rtl"] .profile-bio-text { font-family: var(--font-arabic-body); }
+.profile-bio-input { resize: none; }
+
+.profile-loc-note { font-size: 12px; }
+
+/* ── LOC OPTIONS ── */
+.loc-options { display: flex; gap: 8px; flex-wrap: wrap; }
+.loc-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--silver-mid);
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.loc-option input[type="radio"] { display: none; }
+.loc-option.active {
+  border-color: var(--sakura);
+  color: var(--sakura);
+  background: rgba(255,107,157,0.1);
+}
+.loc-icon { font-size: 16px; }
+
+.loc-current {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+/* ── role picker (reused from Auth) ── */
+.role-picker { display: flex; gap: 8px; flex-wrap: wrap; }
+.role-pick-btn {
+  flex: 1; min-width: 60px;
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s;
+  font-family: inherit;
+  color: var(--silver-mid);
+}
+.role-pick-btn:hover { border-color: var(--border-sakura); color: var(--sakura); }
+.role-pick-btn.active { background: rgba(255,107,157,0.12); border-color: var(--sakura); color: var(--sakura); }
+.role-pick-btn.role-queen.active { background: rgba(201,162,39,0.12); border-color: var(--gold); color: var(--gold-light); }
+.role-pick-btn.role-king.active { background: rgba(180,20,42,0.12); border-color: var(--crimson-mid); color: var(--crimson-bright); }
+.role-pick-icon { font-size: 18px; }
+.role-pick-label { font-size: 11px; font-weight: 500; }
+
+/* ── Toggle (reused) ── */
+.auth-toggle { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--silver-mid); }
+.toggle-switch {
+  width: 44px; height: 24px;
+  background: var(--surface);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--glass-border);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+  flex-shrink: 0;
+}
+.toggle-switch.on { background: var(--crimson-mid); border-color: var(--crimson-mid); box-shadow: 0 0 10px rgba(180,20,42,0.4); }
+.toggle-thumb {
+  position: absolute;
+  width: 18px; height: 18px;
+  background: white;
+  border-radius: 50%;
+  top: 2px; left: 2px;
+  transition: all 0.3s var(--ease-spring);
+}
+.toggle-switch.on .toggle-thumb { left: 22px; }
+
+@media (max-width: 768px) {
+  .profile-grid { grid-template-columns: 1fr; }
+  .profile-left { padding-bottom: 8px; border-bottom: 1px solid var(--glass-border); }
+}

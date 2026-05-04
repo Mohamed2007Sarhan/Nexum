@@ -1,0 +1,446 @@
+/* ═══════════════════════════════════════════════════════════════
+   NEXUM — Global Design System
+   Dark Anime / Gothic Luxury / Girl-Worship Aesthetic
+═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Core Palette ── */
+  --void: #050508;
+  --abyss: #0a0a14;
+  --deep: #0f0f1a;
+  --surface: #141428;
+  --card: #1a1a2e;
+  --card-hover: #1f1f38;
+
+  /* ── Crimson / Blood ── */
+  --crimson: #8b0000;
+  --crimson-mid: #b5142a;
+  --crimson-bright: #e8213d;
+  --crimson-glow: rgba(180, 20, 42, 0.4);
+
+  /* ── Gold / Royalty ── */
+  --gold: #c9a227;
+  --gold-light: #f0c857;
+  --gold-dim: #7a6010;
+  --gold-glow: rgba(201, 162, 39, 0.35);
+
+  /* ── Purple / Mystery ── */
+  --purple-deep: #1a0a2e;
+  --purple-mid: #5a0080;
+  --purple-bright: #9b30d0;
+  --purple-glow: rgba(154, 48, 208, 0.3);
+
+  /* ── Pink / Feminine Power ── */
+  --sakura: #ff6b9d;
+  --sakura-dim: #c94b7a;
+  --sakura-pale: #ffd6e7;
+  --sakura-glow: rgba(255, 107, 157, 0.3);
+
+  /* ── Silver / Neutrals ── */
+  --silver: #d0d0e0;
+  --silver-mid: #9090a8;
+  --silver-dim: #505068;
+  --silver-muted: #303048;
+
+  /* ── Gradient Combos ── */
+  --grad-queen: linear-gradient(135deg, #8b0000 0%, #c9a227 50%, #ff6b9d 100%);
+  --grad-dark: linear-gradient(180deg, #050508 0%, #0a0a14 100%);
+  --grad-card: linear-gradient(135deg, rgba(26,26,46,0.9) 0%, rgba(10,10,20,0.95) 100%);
+  --grad-crimson: linear-gradient(135deg, #8b0000, #e8213d);
+  --grad-sakura: linear-gradient(135deg, #c94b7a, #ff6b9d);
+  --grad-gold: linear-gradient(135deg, #7a6010, #f0c857);
+  --grad-purple: linear-gradient(135deg, #5a0080, #9b30d0);
+
+  /* ── Glass / Blur ── */
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-hover: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --border-crimson: rgba(180, 20, 42, 0.3);
+  --border-gold: rgba(201, 162, 39, 0.3);
+  --border-sakura: rgba(255, 107, 157, 0.25);
+
+  /* ── Typography ── */
+  --font-latin-display: 'Cormorant Garamond', serif;
+  --font-latin-body: 'Inter', sans-serif;
+  --font-arabic-display: 'Scheherazade New', serif;
+  --font-arabic-body: 'Noto Naskh Arabic', sans-serif;
+
+  /* ── Spacing ── */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-crimson: 0 0 30px rgba(180, 20, 42, 0.3);
+  --shadow-gold: 0 0 30px rgba(201, 162, 39, 0.3);
+  --shadow-sakura: 0 0 30px rgba(255, 107, 157, 0.25);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-deep: 0 20px 60px rgba(0, 0, 0, 0.8);
+
+  /* ── Transitions ── */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-mid: 300ms;
+  --duration-slow: 600ms;
+}
+
+/* ── Resets ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--void);
+  color: var(--silver);
+  font-family: var(--font-latin-body);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.rtl, html[dir="rtl"] body {
+  font-family: var(--font-arabic-body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--abyss); }
+::-webkit-scrollbar-thumb {
+  background: var(--border-crimson);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--crimson-mid); }
+
+/* ── Selection ── */
+::selection {
+  background: var(--crimson-glow);
+  color: var(--sakura-pale);
+}
+
+/* ══════════════════════════════════════════════════
+   UTILITY CLASSES
+══════════════════════════════════════════════════ */
+
+.glass-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-lg);
+}
+
+.gradient-text {
+  background: var(--grad-queen);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.crimson-text { color: var(--crimson-bright); }
+.gold-text { color: var(--gold-light); }
+.sakura-text { color: var(--sakura); }
+.silver-text { color: var(--silver); }
+.muted-text { color: var(--silver-mid); }
+
+.display-font { font-family: var(--font-latin-display); }
+
+[dir="rtl"] .display-font,
+.rtl .display-font {
+  font-family: var(--font-arabic-display);
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: all var(--duration-mid) var(--ease-smooth);
+  cursor: pointer;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--duration-mid) var(--ease-smooth);
+  background: rgba(255,255,255,0.08);
+}
+.btn:hover::before { opacity: 1; }
+
+.btn-primary {
+  background: var(--grad-crimson);
+  color: #fff;
+  box-shadow: var(--shadow-crimson);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 40px rgba(180, 20, 42, 0.5);
+}
+
+.btn-queen {
+  background: var(--grad-queen);
+  color: #fff;
+  box-shadow: var(--shadow-gold);
+  font-family: var(--font-latin-display);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+}
+.btn-queen:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 50px rgba(201, 162, 39, 0.5);
+}
+
+.btn-ghost {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--silver);
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover {
+  border-color: var(--border-crimson);
+  color: var(--sakura);
+  transform: translateY(-1px);
+}
+
+.btn-sakura {
+  background: var(--grad-sakura);
+  color: #fff;
+  box-shadow: var(--shadow-sakura);
+}
+.btn-sakura:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 40px rgba(255, 107, 157, 0.5);
+}
+
+/* ── Inputs ── */
+.input-nexum {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--silver);
+  font-size: 14px;
+  outline: none;
+  transition: all var(--duration-mid) var(--ease-smooth);
+  backdrop-filter: blur(8px);
+}
+.input-nexum:focus {
+  border-color: var(--sakura-dim);
+  box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.15);
+  background: var(--glass-hover);
+}
+.input-nexum::placeholder { color: var(--silver-dim); }
+
+/* ── Badge / Role ── */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.role-queen {
+  background: linear-gradient(135deg, rgba(201,162,39,0.2), rgba(255,107,157,0.2));
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  box-shadow: 0 0 15px rgba(201,162,39,0.25);
+}
+.role-king {
+  background: linear-gradient(135deg, rgba(139,0,0,0.2), rgba(90,0,128,0.2));
+  border: 1px solid var(--crimson-mid);
+  color: var(--crimson-bright);
+}
+.role-servant {
+  background: rgba(144,144,168,0.1);
+  border: 1px solid var(--silver-dim);
+  color: var(--silver-mid);
+}
+.role-maid {
+  background: linear-gradient(135deg, rgba(90,0,128,0.15), rgba(255,107,157,0.15));
+  border: 1px solid var(--purple-mid);
+  color: var(--purple-bright);
+}
+.role-free {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--silver);
+}
+
+/* ── Animated particles canvas ── */
+#particles-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Page transitions ── */
+.page-enter {
+  animation: pageIn 0.4s var(--ease-smooth) forwards;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Glow pulse ── */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(201,162,39,0.3); }
+  50% { box-shadow: 0 0 40px rgba(255,107,157,0.5); }
+}
+
+/* ── Floating animation ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes sakuraDrift {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── Dividers ── */
+.divider-crimson {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--crimson-mid), transparent);
+  margin: 16px 0;
+}
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 16px 0;
+}
+
+/* ── Scrollable containers ── */
+.scroll-fade {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hide-mobile { display: none !important; }
+  body { font-size: 14px; }
+}
+@media (min-width: 769px) {
+  .hide-desktop { display: none !important; }
+}
+
+/* ── Anime petals overlay ── */
+.sakura-petal {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle, rgba(255,107,157,0.8), rgba(201,162,39,0.3));
+  border-radius: 50% 0 50% 0;
+  pointer-events: none;
+  z-index: 1;
+  animation: sakuraDrift linear infinite;
+}
+
+/* ── Tooltip ── */
+.tooltip {
+  position: relative;
+}
+.tooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--card);
+  border: 1px solid var(--border-crimson);
+  color: var(--silver);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast);
+}
+.tooltip:hover::after { opacity: 1; }
+
+/* ── Reputation bar ── */
+.reputation-bar {
+  height: 4px;
+  background: var(--surface);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.reputation-fill {
+  height: 100%;
+  background: var(--grad-queen);
+  border-radius: var(--radius-full);
+  transition: width 0.8s var(--ease-smooth);
+  position: relative;
+  overflow: hidden;
+}
+.reputation-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* ── Notification dot ── */
+.notif-dot {
+  width: 8px; height: 8px;
+  background: var(--sakura);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--sakura);
+  animation: glowPulse 2s ease-in-out infinite;
+}

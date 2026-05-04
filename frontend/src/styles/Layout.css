@@ -1,0 +1,214 @@
+/* ── LAYOUT ── */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--void);
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--abyss);
+  border-inline-end: 1px solid var(--border-crimson);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  gap: 20px;
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 50;
+  overflow-y: auto;
+}
+
+.sidebar-logo {
+  padding: 8px 8px 4px;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 20px;
+  text-align: center;
+}
+
+/* ── USER CARD ── */
+.sidebar-user {
+  padding: 16px;
+  border-color: var(--border-crimson);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sidebar-avatar {
+  position: relative;
+  width: 48px; height: 48px;
+  flex-shrink: 0;
+  align-self: center;
+}
+.sidebar-avatar img {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+}
+.avatar-placeholder {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--grad-queen);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 700; color: #fff;
+  font-family: var(--font-latin-display);
+  box-shadow: var(--shadow-gold);
+}
+.online-dot {
+  position: absolute;
+  bottom: 2px; right: 2px;
+  width: 10px; height: 10px;
+  background: #44ff88;
+  border-radius: 50%;
+  border: 2px solid var(--abyss);
+  box-shadow: 0 0 8px #44ff88;
+}
+.sidebar-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.sidebar-username {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--silver);
+  letter-spacing: 0.03em;
+}
+.sidebar-rep {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sidebar-rep-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ── NAV ── */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  color: var(--silver-mid);
+  transition: all 0.2s var(--ease-smooth);
+  font-size: 14px;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+.nav-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--glass);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.nav-item:hover { color: var(--silver); }
+.nav-item:hover::before { opacity: 1; }
+.nav-item.active {
+  color: var(--sakura);
+  background: rgba(255,107,157,0.08);
+  border: 1px solid rgba(255,107,157,0.2);
+}
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0; bottom: 0;
+  width: 3px;
+  background: var(--grad-sakura);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.nav-icon { font-size: 16px; flex-shrink: 0; }
+.nav-label { font-size: 14px; }
+
+/* ── SIDEBAR BOTTOM ── */
+.sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 16px;
+}
+.lang-btn, .logout-btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 13px;
+  gap: 8px;
+}
+.logout-btn:hover { color: var(--crimson-bright); border-color: var(--border-crimson); }
+
+/* ── MAIN CONTENT ── */
+.main-content {
+  flex: 1;
+  margin-inline-start: 260px;
+  min-height: 100vh;
+  padding: 32px;
+  overflow-x: hidden;
+}
+
+/* ── MOBILE BOTTOM NAV ── */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(10,10,20,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border-crimson);
+  padding: 8px 0;
+  z-index: 100;
+}
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-decoration: none;
+  color: var(--silver-dim);
+  transition: color 0.2s;
+}
+.bottom-nav-item.active { color: var(--sakura); }
+.bottom-nav-icon { font-size: 20px; }
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main-content { margin-inline-start: 0; padding: 16px 16px 80px; }
+  .bottom-nav { display: flex; }
+}
+
+.toast-notification {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--crimson);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  z-index: 9999;
+  animation: slideDown 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  font-size: 14px;
+}
+
+@keyframes slideDown {
+  from { top: -50px; opacity: 0; }
+  to { top: 20px; opacity: 1; }
+}
